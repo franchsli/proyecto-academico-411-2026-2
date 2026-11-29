@@ -16,8 +16,8 @@ public class GrupoDao {
     // 1. GUARDAR GRUPO
     public void guardar(Grupo grupo) {
 
-        String sql = "INSERT INTO \"practica-mvc\".grupos "
-                   + "(id_materia, id_docente, classroom, schedule) "
+        String sql = "INSERT INTO grupos "
+                   + "(id_materia, id_docente, aula, horario) "
                    + "VALUES (?, ?, ?, ?)";
 
         try (Connection conn = ConexionDatabase.getConnection();
@@ -40,8 +40,8 @@ public class GrupoDao {
 
         List<Grupo> lista = new ArrayList<>();
 
-        String sql = "SELECT id, id_materia, id_docente, classroom, schedule "
-                   + "FROM \"practica-mvc\".grupos";
+        String sql = "SELECT id, id_materia, id_docente, aula, horario "
+                   + "FROM grupos";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -61,8 +61,8 @@ public class GrupoDao {
     // 3. BUSCAR GRUPO POR ID
     public Optional<Grupo> buscarPorId(int id) {
 
-        String sql = "SELECT id, id_materia, id_docente, classroom, schedule "
-                   + "FROM \"practica-mvc\".grupos WHERE id = ?";
+        String sql = "SELECT id, id_materia, id_docente, aula, horario "
+                   + "FROM grupos WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -86,9 +86,9 @@ public class GrupoDao {
     // 4. ACTUALIZAR GRUPO
     public void actualizar(Grupo grupo) {
 
-        String sql = "UPDATE \"practica-mvc\".grupos "
+        String sql = "UPDATE grupos "
                    + "SET id_materia = ?, id_docente = ?, "
-                   + "classroom = ?, schedule = ? WHERE id = ?";
+                   + "aula = ?, horario = ? WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -113,7 +113,7 @@ public class GrupoDao {
     // 5. ELIMINAR GRUPO
     public void eliminar(int id) {
 
-        String sql = "DELETE FROM \"practica-mvc\".grupos WHERE id = ?";
+        String sql = "DELETE FROM grupos WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -139,8 +139,8 @@ public class GrupoDao {
         grupo.setId(rs.getInt("id"));
         grupo.setIdMateria(rs.getInt("id_materia"));
         grupo.setIdDocente(rs.getInt("id_docente"));
-        grupo.setAula(rs.getString("classroom"));
-        grupo.setHorario(rs.getString("schedule"));
+        grupo.setAula(rs.getString("aula"));
+        grupo.setHorario(rs.getString("horario"));
 
         return grupo;
     }

@@ -20,8 +20,8 @@ public class EstudianteDao {
     // 1. GUARDAR UN ESTUDIANTE
     public void guardar(Estudiante estudiante) {
 
-        String sql = "INSERT INTO \"practica-mvc\".estudiantes "
-                   + "(name, lastname, email) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO estudiantes "
+                   + "(nombre, apellido, email) VALUES (?, ?, ?)";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -42,8 +42,8 @@ public class EstudianteDao {
 
         List<Estudiante> lista = new ArrayList<>();
 
-        String sql = "SELECT id, name, lastname, email "
-                   + "FROM \"practica-mvc\".estudiantes";
+        String sql = "SELECT id, nombre, apellido, email "
+                   + "FROM estudiantes";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -63,8 +63,8 @@ public class EstudianteDao {
     // 3. BUSCAR UN ESTUDIANTE POR SU ID
     public Optional<Estudiante> buscarPorId(int id) {
 
-        String sql = "SELECT id, name, lastname, email "
-                   + "FROM \"practica-mvc\".estudiantes WHERE id = ?";
+        String sql = "SELECT id, nombre, apellido, email "
+                   + "FROM estudiantes WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -88,8 +88,8 @@ public class EstudianteDao {
     // 4. ACTUALIZAR UN ESTUDIANTE
     public void actualizar(Estudiante estudiante) {
 
-        String sql = "UPDATE \"practica-mvc\".estudiantes "
-                   + "SET name = ?, lastname = ?, email = ? WHERE id = ?";
+        String sql = "UPDATE estudiantes "
+                   + "SET nombre = ?, apellido = ?, email = ? WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -113,7 +113,7 @@ public class EstudianteDao {
     // 5. ELIMINAR UN ESTUDIANTE
     public void eliminar(int id) {
 
-        String sql = "DELETE FROM \"practica-mvc\".estudiantes WHERE id = ?";
+        String sql = "DELETE FROM estudiantes WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -137,8 +137,8 @@ public class EstudianteDao {
         Estudiante estudiante = new Estudiante(0,"", "", "@");
 
         estudiante.setId(rs.getInt("id"));
-        estudiante.setNombre(rs.getString("name"));
-        estudiante.setApellido(rs.getString("lastname"));
+        estudiante.setNombre(rs.getString("nombre"));
+        estudiante.setApellido(rs.getString("apellido"));
         estudiante.setEmail(rs.getString("email"));
 
         return estudiante;
