@@ -1,7 +1,9 @@
 package com.uniajc.db;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
@@ -9,8 +11,11 @@ import java.lang.reflect.Field;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
@@ -66,6 +71,54 @@ class ConexionDatabaseTest {
             campoConnection.setAccessible(true);
 
             assertNull(campoConnection.get(null));
+        }
+    }
+
+    @Nested
+    @DisplayName("Pruebas en memoria")
+    class PruebasEnMemoria {
+
+        @BeforeEach
+        void prepararDB() {
+            DBDePrueba.preparar();
+        }
+
+        @AfterEach
+        void limpiarDB() {
+            DBDePrueba.limpiar();
+        }
+
+        @Test
+        @DisplayName("getConnection() devuelve la misma conexión en llamadas consecutivas")
+        void getConnectionDevuelveLaMismaConexionEnLlamadasConsecutivas() {
+            Connection primera = ConexionDatabase.getConnection();
+            Connection segunda = ConexionDatabase.getConnection();
+
+            assertNotNull(primera);
+            assertSame(primera, segunda);
+        }
+
+        @Test
+        @DisplayName("closeConnection() se puede llamar varias veces seguidas sin lanzar error")
+        void closeConnectionSePuedeLlamarVariasVecesSeguidasSinLanzarError() {
+            assertDoesNotThrow(() -> {
+                ConexionDatabase.closeConnection();
+                ConexionDatabase.closeConnection();
+                ConexionDatabase.closeConnection();
+            });
+        }
+
+        @Test
+        @DisplayName("cerrar la conexión con .close() no afecta aperturas subsecuentes")
+        void cerrarLaConexionConCloseNoAfectaAperturasSubsecuentes() throws Exception {
+            Connection primera = ConexionDatabase.getConnection();
+            assertNotNull(primera);
+
+            primera.close();
+
+            Connection segunda = ConexionDatabase.getConnection();
+            assertNotNull(segunda);
+            assertFalse(segunda.isClosed());
         }
     }
 }
