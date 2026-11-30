@@ -128,7 +128,7 @@ public class MateriaDao {
     // 6. MAPEAR RESULTADO SQL A OBJETO MATERIA
     private Materia mapearMateria(ResultSet rs) throws SQLException {
 
-        Materia materia = new Materia(0,"nombre", 0);
+        Materia materia = new Materia();
 
         materia.setId(rs.getInt("id"));
         materia.setNombre(rs.getString("nombre"));

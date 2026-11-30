@@ -134,7 +134,7 @@ public class GrupoDao {
     // 6. MAPEAR RESULTADO SQL A OBJETO GRUPO
     private Grupo mapearGrupo(ResultSet rs) throws SQLException {
 
-        Grupo grupo = new Grupo(0,0, 0, "aula", "horario");
+        Grupo grupo = new Grupo();
 
         grupo.setId(rs.getInt("id"));
         grupo.setIdMateria(rs.getInt("id_materia"));

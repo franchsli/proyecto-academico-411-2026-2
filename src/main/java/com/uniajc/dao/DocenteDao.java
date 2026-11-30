@@ -128,7 +128,7 @@ public class DocenteDao {
     // 6. MAPEAR RESULTADO SQL A OBJETO DOCENTE
     private Docente mapearDocente(ResultSet rs) throws SQLException {
 
-        Docente docente = new Docente(0, "nombre", "especialidad");
+        Docente docente = new Docente();
 
         docente.setId(rs.getInt("id"));
         docente.setNombre(rs.getString("nombre"));
