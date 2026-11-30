@@ -23,8 +23,8 @@ public class EstudianteDao {
         String sql = "INSERT INTO estudiantes "
                    + "(nombre, apellido, email) VALUES (?, ?, ?)";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, estudiante.getNombre());
             pstmt.setString(2, estudiante.getApellido());
@@ -45,8 +45,8 @@ public class EstudianteDao {
         String sql = "SELECT id, nombre, apellido, email "
                    + "FROM estudiantes";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql);
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
@@ -66,8 +66,8 @@ public class EstudianteDao {
         String sql = "SELECT id, nombre, apellido, email "
                    + "FROM estudiantes WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, id);
 
@@ -91,8 +91,8 @@ public class EstudianteDao {
         String sql = "UPDATE estudiantes "
                    + "SET nombre = ?, apellido = ?, email = ? WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, estudiante.getNombre());
             pstmt.setString(2, estudiante.getApellido());
@@ -115,8 +115,8 @@ public class EstudianteDao {
 
         String sql = "DELETE FROM estudiantes WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, id);
 

@@ -1,5 +1,6 @@
 package com.uniajc.dao;
 
+import com.uniajc.db.ConexionDatabase;
 import com.uniajc.db.DBDePrueba;
 import com.uniajc.modelo.Estudiante;
 import org.junit.jupiter.api.AfterEach;
@@ -7,10 +8,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.sql.Connection;
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -121,5 +124,59 @@ class EstudianteDaoTest {
     @DisplayName("eliminar() lanza RuntimeException cuando el id del estudiante no existe")
     void eliminarLanzaRuntimeExceptionCuandoElIdDelEstudianteNoExiste() {
         assertThrows(RuntimeException.class, () -> estudianteDao.eliminar(999));
+    }
+
+    @Test
+    @DisplayName("guardar() no viola el singleton de la conexión")
+    void guardarNoViolaElSingletonDeLaConexion() {
+        Connection antes = ConexionDatabase.getConnection();
+        estudianteDao.guardar(new Estudiante("Laura", "Martínez", "laura@uniajc.edu.co"));
+        Connection despues = ConexionDatabase.getConnection();
+
+        assertSame(antes, despues);
+    }
+
+    @Test
+    @DisplayName("obtenerTodos() no viola el singleton de la conexión")
+    void obtenerTodosNoViolaElSingletonDeLaConexion() {
+        Connection antes = ConexionDatabase.getConnection();
+        estudianteDao.obtenerTodos();
+        Connection despues = ConexionDatabase.getConnection();
+
+        assertSame(antes, despues);
+    }
+
+    @Test
+    @DisplayName("buscarPorId() no viola el singleton de la conexión")
+    void buscarPorIdNoViolaElSingletonDeLaConexion() {
+        Connection antes = ConexionDatabase.getConnection();
+        estudianteDao.buscarPorId(1);
+        Connection despues = ConexionDatabase.getConnection();
+
+        assertSame(antes, despues);
+    }
+
+    @Test
+    @DisplayName("actualizar() no viola el singleton de la conexión")
+    void actualizarNoViolaElSingletonDeLaConexion() {
+        estudianteDao.guardar(new Estudiante("Laura", "Martínez", "laura@uniajc.edu.co"));
+
+        Connection antes = ConexionDatabase.getConnection();
+        estudianteDao.actualizar(new Estudiante(1, "Laura Sofía", "Martínez", "laura.sofia@uniajc.edu.co"));
+        Connection despues = ConexionDatabase.getConnection();
+
+        assertSame(antes, despues);
+    }
+
+    @Test
+    @DisplayName("eliminar() no viola el singleton de la conexión")
+    void eliminarNoViolaElSingletonDeLaConexion() {
+        estudianteDao.guardar(new Estudiante("Laura", "Martínez", "laura@uniajc.edu.co"));
+
+        Connection antes = ConexionDatabase.getConnection();
+        estudianteDao.eliminar(1);
+        Connection despues = ConexionDatabase.getConnection();
+
+        assertSame(antes, despues);
     }
 }

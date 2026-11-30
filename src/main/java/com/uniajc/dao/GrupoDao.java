@@ -20,8 +20,8 @@ public class GrupoDao {
                    + "(id_materia, id_docente, aula, horario) "
                    + "VALUES (?, ?, ?, ?)";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, grupo.getIdMateria());
             pstmt.setInt(2, grupo.getIdDocente());
@@ -43,8 +43,8 @@ public class GrupoDao {
         String sql = "SELECT id, id_materia, id_docente, aula, horario "
                    + "FROM grupos";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql);
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
@@ -64,8 +64,8 @@ public class GrupoDao {
         String sql = "SELECT id, id_materia, id_docente, aula, horario "
                    + "FROM grupos WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, id);
 
@@ -90,8 +90,8 @@ public class GrupoDao {
                    + "SET id_materia = ?, id_docente = ?, "
                    + "aula = ?, horario = ? WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, grupo.getIdMateria());
             pstmt.setInt(2, grupo.getIdDocente());
@@ -115,8 +115,8 @@ public class GrupoDao {
 
         String sql = "DELETE FROM grupos WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, id);
 

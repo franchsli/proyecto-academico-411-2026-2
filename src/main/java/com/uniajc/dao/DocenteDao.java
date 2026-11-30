@@ -19,8 +19,8 @@ public class DocenteDao {
         String sql = "INSERT INTO docentes "
                    + "(nombre, especialidad) VALUES (?, ?)";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, docente.getNombre());
             pstmt.setString(2, docente.getEspecialidad());
@@ -40,8 +40,8 @@ public class DocenteDao {
         String sql = "SELECT id, nombre, especialidad "
                    + "FROM docentes";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql);
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
@@ -61,8 +61,8 @@ public class DocenteDao {
         String sql = "SELECT id, nombre, especialidad "
                    + "FROM docentes WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, id);
 
@@ -86,8 +86,8 @@ public class DocenteDao {
         String sql = "UPDATE docentes "
                    + "SET nombre = ?, especialidad = ? WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, docente.getNombre());
             pstmt.setString(2, docente.getEspecialidad());
@@ -109,8 +109,8 @@ public class DocenteDao {
 
         String sql = "DELETE FROM docentes WHERE id = ?";
 
-        try (Connection conn = ConexionDatabase.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        Connection conn = ConexionDatabase.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, id);
 
