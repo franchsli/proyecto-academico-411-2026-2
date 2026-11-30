@@ -14,8 +14,22 @@ import java.io.IOException;
 import java.util.Properties;
 
 public class ConexionDatabase {
+    public static final String URL_POR_DEFECTO = null;
+
     // Conexión única (singleton)
     private static Connection connection = null;
+    private static String customUrl = URL_POR_DEFECTO;
+
+    /**
+     * Cambia la URL de conexión (por ejemplo, para pruebas en memoria) y cierra
+     * la conexión actual si existe.
+     *
+     * @param url Nueva URL JDBC o {@link #URL_POR_DEFECTO} para volver a la configuración por defecto.
+     */
+    public static void setUrl(String url) {
+        closeConnection();
+        customUrl = url;
+    }
 
     /**
      * Obtiene la conexión a la base de datos. Si no existe, la crea usando
@@ -27,7 +41,7 @@ public class ConexionDatabase {
 
         if (connection == null) {
             try {
-                String url = System.getenv("URL");
+                String url = customUrl != null ? customUrl : System.getenv("URL");
 
                 if (url == null || url.isBlank()) {
                     Properties properties = new Properties();
