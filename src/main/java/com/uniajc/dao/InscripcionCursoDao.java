@@ -33,8 +33,8 @@ public class InscripcionCursoDao {
     // 1. GUARDAR INSCRIPCION
     public void guardar(InscripcionCursoDao inscripcion) {
 
-        String sql = "INSERT INTO \"practica-mvc\".inscripciones "
-                   + "(id_estudiante, id_grupo, final_grade, status) "
+        String sql = "INSERT INTO inscripciones "
+                   + "(id_estudiante, id_grupo, nota_final, estado) "
                    + "VALUES (?, ?, ?, ?)";
 
         try (Connection conn = ConexionDatabase.getConnection();
@@ -57,8 +57,8 @@ public class InscripcionCursoDao {
 
         List<InscripcionCursoDao> lista = new ArrayList<>();
 
-        String sql = "SELECT id, id_estudiante, id_grupo, final_grade, status "
-                   + "FROM \"practica-mvc\".inscripciones";
+        String sql = "SELECT id, id_estudiante, id_grupo, nota_final, estado "
+                   + "FROM inscripciones";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -78,8 +78,8 @@ public class InscripcionCursoDao {
     // 3. BUSCAR INSCRIPCION POR ID
     public Optional<InscripcionCursoDao> buscarPorId(int id) {
 
-        String sql = "SELECT id, id_estudiante, id_grupo, final_grade, status "
-                   + "FROM \"practica-mvc\".inscripciones WHERE id = ?";
+        String sql = "SELECT id, id_estudiante, id_grupo, nota_final, estado "
+                   + "FROM inscripciones WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -103,9 +103,9 @@ public class InscripcionCursoDao {
     // 4. ACTUALIZAR INSCRIPCION
     public void actualizar(InscripcionCursoDao inscripcion) {
 
-        String sql = "UPDATE \"practica-mvc\".inscripciones "
+        String sql = "UPDATE inscripciones "
                    + "SET id_estudiante = ?, id_grupo = ?, "
-                   + "final_grade = ?, status = ? WHERE id = ?";
+                   + "nota_final = ?, estado = ? WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -130,7 +130,7 @@ public class InscripcionCursoDao {
     // 5. ELIMINAR INSCRIPCION
     public void eliminar(int id) {
 
-        String sql = "DELETE FROM \"practica-mvc\".inscripciones WHERE id = ?";
+        String sql = "DELETE FROM inscripciones WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -156,8 +156,8 @@ public class InscripcionCursoDao {
         inscripcion.setId(rs.getInt("id"));
         inscripcion.setIdEstudiante(rs.getInt("id_estudiante"));
         inscripcion.setIdGrupo(rs.getInt("id_grupo"));
-        inscripcion.setNotaFinal(rs.getBigDecimal("final_grade"));
-        inscripcion.setEstado(rs.getString("status"));
+        inscripcion.setNotaFinal(rs.getBigDecimal("nota_final"));
+        inscripcion.setEstado(rs.getString("estado"));
 
         return inscripcion;
     }

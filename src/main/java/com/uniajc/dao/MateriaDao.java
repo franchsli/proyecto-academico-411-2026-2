@@ -16,8 +16,8 @@ public class MateriaDao {
     // 1. GUARDAR MATERIA
     public void guardar(Materia materia) {
 
-        String sql = "INSERT INTO \"practica-mvc\".materias "
-                   + "(name, credits) VALUES (?, ?)";
+        String sql = "INSERT INTO materias "
+                   + "(nombre, creditos) VALUES (?, ?)";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -37,8 +37,8 @@ public class MateriaDao {
 
         List<Materia> lista = new ArrayList<>();
 
-        String sql = "SELECT id, name, credits "
-                   + "FROM \"practica-mvc\".materias";
+        String sql = "SELECT id, nombre, creditos "
+                   + "FROM materias";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -58,8 +58,8 @@ public class MateriaDao {
     // 3. BUSCAR MATERIA POR ID
     public Optional<Materia> buscarPorId(int id) {
 
-        String sql = "SELECT id, name, credits "
-                   + "FROM \"practica-mvc\".materias WHERE id = ?";
+        String sql = "SELECT id, nombre, creditos "
+                   + "FROM materias WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -83,8 +83,8 @@ public class MateriaDao {
     // 4. ACTUALIZAR MATERIA
     public void actualizar(Materia materia) {
 
-        String sql = "UPDATE \"practica-mvc\".materias "
-                   + "SET name = ?, credits = ? WHERE id = ?";
+        String sql = "UPDATE materias "
+                   + "SET nombre = ?, creditos = ? WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -107,7 +107,7 @@ public class MateriaDao {
     // 5. ELIMINAR MATERIA
     public void eliminar(int id) {
 
-        String sql = "DELETE FROM \"practica-mvc\".materias WHERE id = ?";
+        String sql = "DELETE FROM materias WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -128,11 +128,11 @@ public class MateriaDao {
     // 6. MAPEAR RESULTADO SQL A OBJETO MATERIA
     private Materia mapearMateria(ResultSet rs) throws SQLException {
 
-        Materia materia = new Materia(0,"nombre", 0);
+        Materia materia = new Materia();
 
         materia.setId(rs.getInt("id"));
-        materia.setNombre(rs.getString("name"));
-        materia.setCreditos(rs.getInt("credits"));
+        materia.setNombre(rs.getString("nombre"));
+        materia.setCreditos(rs.getInt("creditos"));
 
         return materia;
     }

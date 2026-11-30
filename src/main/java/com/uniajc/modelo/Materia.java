@@ -5,6 +5,9 @@ public class Materia {
     private String nombre;
     private int creditos;
 
+    public Materia() {
+    }
+
     public Materia(String nombre, int creditos) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre de la materia no puede estar vacío o nulo.");

@@ -7,6 +7,9 @@ public class InscripcionCurso {
     private float nota_final;
     private String estado;
 
+    public InscripcionCurso() {
+    }
+
     public InscripcionCurso(int id_estudiante, int id_grupo, float nota_final, String estado) {
         if (id_estudiante <= 0) {
             throw new IllegalArgumentException("El id del estudiante debe ser un número positivo.");

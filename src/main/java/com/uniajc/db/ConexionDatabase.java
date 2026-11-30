@@ -14,8 +14,22 @@ import java.io.IOException;
 import java.util.Properties;
 
 public class ConexionDatabase {
+    public static final String URL_POR_DEFECTO = null;
+
     // Conexión única (singleton)
     private static Connection connection = null;
+    private static String customUrl = URL_POR_DEFECTO;
+
+    /**
+     * Cambia la URL de conexión (por ejemplo, para pruebas en memoria) y cierra
+     * la conexión actual si existe.
+     *
+     * @param url Nueva URL JDBC o {@link #URL_POR_DEFECTO} para volver a la configuración por defecto.
+     */
+    public static void setUrl(String url) {
+        closeConnection();
+        customUrl = url;
+    }
 
     /**
      * Obtiene la conexión a la base de datos. Si no existe, la crea usando
@@ -25,28 +39,33 @@ public class ConexionDatabase {
      */
     public static Connection getConnection() {
 
-        if (connection == null) {
-            try {
-                String url = System.getenv("URL");
+        try {
+            if (connection == null || connection.isClosed()) {
+                try {
+                    String url = customUrl != null ? customUrl : System.getenv("URL");
 
-                if (url == null || url.isBlank()) {
-                    Properties properties = new Properties();
-                    // Cargar las propiedades desde el archivo config.properties
-                    properties.load(new FileInputStream(new File("config.properties")));
-                    // Lee la URL de conexión
-                    url = properties.getProperty("URL");
+                    if (url == null || url.isBlank()) {
+                        Properties properties = new Properties();
+                        // Cargar las propiedades desde el archivo config.properties
+                        properties.load(new FileInputStream(new File("config.properties")));
+                        // Lee la URL de conexión
+                        url = properties.getProperty("URL");
+                    }
+                    // Establecer la conexión
+                    connection = DriverManager.getConnection(url);
+                    System.out.println("Conexion exitosa.");
+
+                } catch (SQLException error) {
+                    System.out.println("Failed to establish connection. " + error.getMessage());
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                } catch (IOException e) {
+                    e.printStackTrace();
                 }
-                // Establecer la conexión
-                connection = DriverManager.getConnection(url);
-                System.out.println("Conexion exitosa.");
-
-            } catch (SQLException error) {
-                System.out.println("Failed to establish connection. " + error.getMessage());
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            } catch (IOException e) {
-                e.printStackTrace();
             }
+        }
+        catch (SQLException e){
+            System.out.println("Fallo al revisar si la conexión está cerrada." + e.getMessage());
         }
         return connection;
     }
@@ -55,15 +74,16 @@ public class ConexionDatabase {
      * Cierra la conexión a la base de datos si está abierta.
      */
     public static void closeConnection() {
-        if (connection != null) {
-            try {
+        try {
+            if (connection != null && !connection.isClosed()) {
                 connection.close();
-                connection = null;
                 System.out.println("Connection closed successfully.");
-            } catch (SQLException e) {
-                e.printStackTrace();
-                System.out.println("Failed to close connection. " + e.getMessage());
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            System.out.println("Failed to close connection. " + e.getMessage());
+        } finally {
+            connection = null;
         }
     }
 }

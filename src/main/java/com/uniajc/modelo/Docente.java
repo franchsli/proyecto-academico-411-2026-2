@@ -5,6 +5,9 @@ public class Docente {
     private String nombre;
     private String especialidad;
 
+    public Docente() {
+    }
+
     public Docente(String nombre, String especialidad) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre del docente no puede estar vacío o nulo.");

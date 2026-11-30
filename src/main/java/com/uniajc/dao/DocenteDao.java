@@ -16,8 +16,8 @@ public class DocenteDao {
     // 1. GUARDAR DOCENTE
     public void guardar(Docente docente) {
 
-        String sql = "INSERT INTO \"practica-mvc\".docentes "
-                   + "(name, specialty, email) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO docentes "
+                   + "(nombre, especialidad) VALUES (?, ?)";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -37,8 +37,8 @@ public class DocenteDao {
 
         List<Docente> lista = new ArrayList<>();
 
-        String sql = "SELECT id, name, specialty, email "
-                   + "FROM \"practica-mvc\".docentes";
+        String sql = "SELECT id, nombre, especialidad "
+                   + "FROM docentes";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -58,8 +58,8 @@ public class DocenteDao {
     // 3. BUSCAR DOCENTE POR ID
     public Optional<Docente> buscarPorId(int id) {
 
-        String sql = "SELECT id, name, specialty, email "
-                   + "FROM \"practica-mvc\".docentes WHERE id = ?";
+        String sql = "SELECT id, nombre, especialidad "
+                   + "FROM docentes WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -83,8 +83,8 @@ public class DocenteDao {
     // 4. ACTUALIZAR DOCENTE
     public void actualizar(Docente docente) {
 
-        String sql = "UPDATE \"practica-mvc\".docentes "
-                   + "SET name = ?, specialty = ?, email = ? WHERE id = ?";
+        String sql = "UPDATE docentes "
+                   + "SET nombre = ?, especialidad = ? WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -107,7 +107,7 @@ public class DocenteDao {
     // 5. ELIMINAR DOCENTE
     public void eliminar(int id) {
 
-        String sql = "DELETE FROM \"practica-mvc\".docentes WHERE id = ?";
+        String sql = "DELETE FROM docentes WHERE id = ?";
 
         try (Connection conn = ConexionDatabase.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -128,11 +128,11 @@ public class DocenteDao {
     // 6. MAPEAR RESULTADO SQL A OBJETO DOCENTE
     private Docente mapearDocente(ResultSet rs) throws SQLException {
 
-        Docente docente = new Docente(0, "nombre", "especialidad");
+        Docente docente = new Docente();
 
         docente.setId(rs.getInt("id"));
-        docente.setNombre(rs.getString("name"));
-        docente.setEspecialidad(rs.getString("specialty"));
+        docente.setNombre(rs.getString("nombre"));
+        docente.setEspecialidad(rs.getString("especialidad"));
 
         return docente;
     }

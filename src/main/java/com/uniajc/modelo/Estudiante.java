@@ -6,6 +6,9 @@ public class Estudiante {
     private String apellido;
     private String email;
 
+    public Estudiante() {
+    }
+
     public Estudiante(String nombre, String apellido, String email) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre del estudiante no puede estar vacío o nulo.");
