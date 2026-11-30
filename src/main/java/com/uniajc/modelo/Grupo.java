@@ -7,6 +7,9 @@ public class Grupo {
     private String aula;
     private String horario;
 
+    public Grupo() {
+    }
+
     public Grupo(int id_materia, int id_docente, String aula, String horario) {
         if (id_materia <= 0) {
             throw new IllegalArgumentException("El id de la materia debe ser un número positivo.");
